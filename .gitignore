@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+汇总数字.json
+文案.json
+预览.html
+手动截图用.html
+临时-*/
+[1-4]-*.png
+AI工资条/

@@ -1,0 +1,11 @@
+{
+  "name": "ai-payslip",
+  "version": "1.0.0",
+  "description": "AI 打工人年终工资条：统计本机各家编程 AI 一年干了多少活、按 API 标价该发多少工资",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18.3" },
+  "bin": { "ai-payslip": "skills/ai-payslip/scripts/payslip.mjs" },
+  "files": ["skills", "README.md", "LICENSE"],
+  "scripts": { "test": "node --test test/copy.test.mjs test/grok.test.mjs test/look.test.mjs test/png.test.mjs test/stats.test.mjs test/transcripts.test.mjs", "smoke": "node tools/smoke.mjs" }
+}
