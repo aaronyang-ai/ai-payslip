@@ -42,6 +42,9 @@ function checkLook(raw, base, d, forced) {
   return { style, mood: Object.hasOwn(MOODS, raw?.mood ?? '') ? raw.mood : base.mood };
 }
 
+/** 「喊了86次」补成「喊了 86 次」，和图上别的数字写法一致。只管整句，头衔、招牌这类短词不动 */
+const airy = (s) => s.replace(/(\p{Script=Han})([\d$])/gu, '$1 $2').replace(/([\d%])(\p{Script=Han})/gu, '$1 $2');
+
 export function checkCopy(raw, d, forced = null) {
   const base = defaultCopy(d);
   const wrong = [];
@@ -54,7 +57,7 @@ export function checkCopy(raw, d, forced = null) {
     if (key === 'bossType' && !/^.{2,}老板$/u.test(line)) wrong.push('bossType 要以「老板」结尾，比如「骂完说继续型老板」');
     if (key === 'badge' && !/^[^，]{1,8}，[^，]{1,8}$/u.test(line)) wrong.push('badge 要写成两小句，中间用一个中文逗号「，」隔开');
     if (key === 'leave' && !/^[^/]*[^/\s][^/]*\/\s*[^/\s][^/]{0,4}$/u.test(line)) wrong.push('leave 要写成「员工申请/老板批复」，中间用一个 / 隔开，批复最多 5 个字');
-    return [key, line];
+    return [key, ['review', 'bill', 'crew'].includes(key) ? airy(line) : line];
   }));
   if (wrong.length) throw new Error(`文案要改几处再重试：${wrong.join('；')}。`);
   return { ...out, ...checkLook(raw, base, d, forced) };

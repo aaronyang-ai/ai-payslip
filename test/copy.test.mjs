@@ -68,6 +68,7 @@ test('AI 写的照用，缺的补上，写错格式或超长就报错', () => {
   for (const raw of [{ bossType: '一块当卅八花型老板' }, { firm: '廿四小时公司' }, { review: '您花一块，我们干卌块的活。' }]) assert.throws(() => checkCopy(raw, demo), /生僻/);
   assert.equal(checkCopy({ bossType: '一块当38块花型老板' }, demo).bossType, '一块当38块花型老板');
   assert.equal(checkCopy({ badge: '随叫随到,就是没叫' }, demo).badge, '随叫随到，就是没叫'); assert.throws(() => checkCopy({ badge: '随叫随到随时能开工' }, demo), /两小句/);
+  assert.equal(checkCopy({ review: '您喊了86次「继续」，我们37个都在。' }, demo).review, '您喊了 86 次「继续」，我们 37 个都在。');
   for (const leave of ['想休息', '想休息/', '/不行', '放假/这个批复实在太长']) assert.throws(() => checkCopy({ leave }, demo), /隔开/);
   assert.equal(checkCopy({ verdict: '。。。' }, demo).verdict, defaultCopy(demo).verdict);
   assert.throws(() => checkCopy({ bossType: '催命鬼' }, demo), /「老板」结尾/);

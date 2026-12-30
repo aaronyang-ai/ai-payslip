@@ -4,8 +4,8 @@ Claude Code、Codex、反重力给你干了一整年，按 API 标价该发多�
 
 复制一段话，你的 AI 会自己翻账本、算工资、写评语，给你四张能直接发朋友圈的高清图。每个人的梗都不一样。
 
-<p align="center"><img src="docs/毛毡.jpg" width="280" alt="毛毡这一套的工资条示例"> <img src="docs/打印机.jpg" width="280" alt="打印机这一套的工资条示例"> <img src="docs/海报.jpg" width="280" alt="海报这一套的工资条示例"></p>
-<p align="center"><img src="docs/工资明细.jpg" width="280" alt="工资明细表示例"> <img src="docs/考勤表.jpg" width="280" alt="年度考勤表示例"> <img src="docs/老板鉴定书.jpg" width="280" alt="老板鉴定书示例"></p>
+<p align="center"><img src="docs/毛毡.jpg" width="32%" alt="毛毡这一套的工资条示例"> <img src="docs/打印机.jpg" width="32%" alt="打印机这一套的工资条示例"> <img src="docs/海报.jpg" width="32%" alt="海报这一套的工资条示例"></p>
+<p align="center"><img src="docs/工资明细.jpg" width="32%" alt="工资明细表示例"> <img src="docs/考勤表.jpg" width="32%" alt="年度考勤表示例"> <img src="docs/老板鉴定书.jpg" width="32%" alt="老板鉴定书示例"></p>
 <p align="center"><sub>图里是虚构的示例数据，由 <a href="tools/make-demo.mjs">tools/make-demo.mjs</a> 随机生成</sub></p>
 
 ## 怎么用
@@ -64,7 +64,7 @@ npx -y github:aaronyang-ai/ai-payslip --paid 2400
 - 只认电脑上还留着的原始记录。Claude Code 默认 30 天后清掉旧会话，清掉的不估算，图上会写明只算了有记录的多少天。考勤和口头禅来自 Claude Code 和 Codex 的输入历史，一般能覆盖全年；只用反重力、Gemini CLI 等其他工具的，能算工资，但没有口头禅，考勤也只按有用量的日子算。
 - Grok Build、Grok Bot 的用量记在官网，电脑上没有，默认算不到。想算进来看下面「可选：把 Grok 也算上」。
 - 没有公开标价的模型按 0 元算，会标成「没有标价」。
-- 口头禅只收 2 到 10 个字的纯中文或纯英文短句，要在 3 天以上说过至少 5 次。脏话自动打码。
+- 口头禅只收 2 到 10 个字的中文或英文短句，标点不算字数，要在 3 天以上说过至少 5 次。脏话自动打码。
 - 打断和认错的次数只统计 Claude Code。
 - 网页版和手机版的聊天不在电脑上，统计不到。
 

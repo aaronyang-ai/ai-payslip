@@ -84,6 +84,6 @@ export async function render(data, outDir) {
     drop(temp); // 预览页里有全部数字，图出来了就不留
     return { html: null, images: saved };
   } catch (e) {
-    return fail(e.message);
+    return fail(/ERR_FILE_NOT_FOUND/.test(e.message) ? '浏览器读不到输出目录。Ubuntu 上 Snap 装的浏览器读不到 /tmp 和点开头的文件夹，用 --out 换成主目录下的普通文件夹再试' : e.message);
   }
 }
